@@ -10,6 +10,9 @@ on:
     branches:
       - 'main'
 
+permissions:
+  contents: 'read'
+
 jobs:
   # unit runs the unit tests
   unit:
@@ -24,13 +27,13 @@ jobs:
     runs-on: '${{ matrix.os }}'
 
     steps:
-    - uses: 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0' # ratchet:actions/checkout@v7
+    - uses: 'actions/checkout@v7.0.1'
 
-    - uses: 'actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e' # ratchet:actions/setup-go@v7
+    - uses: 'actions/setup-go@v7.1.0'
       with:
         go-version-file: 'go.mod'
 
-    - name: Test
+    - name: 'Test'
       run: |-
         make test-acc
 
@@ -54,15 +57,15 @@ jobs:
     runs-on: 'ubuntu-latest'
 
     steps:
-    - uses: 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0' # ratchet:actions/checkout@v7
+    - uses: 'actions/checkout@v7.0.1'
 
-    - uses: 'actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e' # ratchet:actions/setup-go@v7
+    - uses: 'actions/setup-go@v7.1.0'
       with:
         go-version-file: 'go.mod'
 
-    - name: Build
+    - name: 'Build'
       env:
-        GOOS: ${{ matrix.goos }}
-        GOARCH: ${{ matrix.goarch }}
+        GOOS: '${{ matrix.goos }}'
+        GOARCH: '${{ matrix.goarch }}'
       run: |-
         go build -a ./...
