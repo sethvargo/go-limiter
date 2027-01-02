@@ -9,8 +9,8 @@ replace github.com/sethvargo/go-limiter => ../
 require (
 	github.com/didip/tollbooth/v6 v6.1.2
 	github.com/gomodule/redigo v1.9.3
-	github.com/sethvargo/go-limiter v1.2.0
-	github.com/sethvargo/go-redisstore v0.3.0
+	github.com/sethvargo/go-limiter v1.3.0
+	github.com/sethvargo/go-redisstore v0.4.0
 	github.com/throttled/throttled v2.2.5+incompatible
 	github.com/ulule/limiter/v3 v3.11.2
 	go.uber.org/ratelimit v0.3.1
